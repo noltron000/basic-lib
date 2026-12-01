@@ -1,6 +1,6 @@
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![npm version](https://img.shields.io/npm/v/%40noltron000%2Fbasic-lib)](https://www.npmjs.com/package/@noltron000/basic-lib)
 [![Coverage Status](https://coveralls.io/repos/github/noltron000/basic-lib/badge.svg?branch=main)](https://coveralls.io/github/noltron000/basic-lib?branch=main)
-[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 
 # BasicLib
 BasicLib is a collection of small TypeScript utilities for math, dates and times, and strings.
