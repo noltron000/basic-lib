@@ -2,20 +2,6 @@
 	"name": "@noltron000/basic-lib",
 	"version": "0.2.0",
 	"description": "A collection of math, date and time, and string utilities.",
-	"private": false,
-	"source": "./source/index.mts",
-	"types": "./source/index.mts",
-	"exports": "./source/index.mts",
-	"files": [
-		"source/index.mts",
-		"source/shtam.mts",
-		"source/setad.mts",
-		"source/sdrow.mts"
-	],
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/noltron000/basic-lib.git"
-	},
 	"keywords": [
 		"math",
 		"number",
@@ -27,18 +13,40 @@
 		"text",
 		"utilities"
 	],
-	"author": "noltron000",
+	"private": false,
 	"license": "MIT",
-	"bugs": {"url": "https://github.com/noltron000/basic-lib/issues"},
+	"publishConfig": {
+		"access": "public"
+	},
 	"homepage": "https://github.com/noltron000/basic-lib#readme",
-	"publishConfig": {"access": "public"},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/noltron000/basic-lib.git"
+	},
+	"bugs": {
+		"url": "https://github.com/noltron000/basic-lib/issues"
+	},
+	"author": {
+		"name": "Nolan Kovacik",
+		"email": "noltron000@gmail.com",
+		"url": "https://nebuloid.dev/"
+	},
+	"source": "./source/index.mts",
+	"types": "./source/index.mts",
+	"exports": "./source/index.mts",
+	"files": [
+		"source/index.mts",
+		"source/shtam.mts",
+		"source/setad.mts",
+		"source/sdrow.mts"
+	],
+	"scripts": {
+		"test": "node --experimental-strip-types --test source/shtam.test.mts source/setad.test.mts source/sdrow.test.mts",
+		"coverage": "c8 --all --include=source/**/*.mts --exclude=source/**/*.test.mts --extension=.mts --reporter=text --reporter=lcov npm test"
+	},
 	"devDependencies": {
 		"@types/node": "^26.6.6",
 		"c8": "^12.0.0",
 		"typescript": "^7.0.2"
-	},
-	"scripts": {
-		"test": "node --experimental-strip-types --test source/shtam.test.mts source/setad.test.mts source/sdrow.test.mts",
-		"coverage": "c8 --all --include=source/**/*.mts --exclude=source/**/*.test.mts --extension=.mts --reporter=text --reporter=lcov npm test"
 	}
 }
