@@ -72,6 +72,7 @@ test('wiggleCase(): alternates case starting with lowercase', () => {
 
 test('kababCase() and kebabCase(): return hyphen-separated lowercase words', () => {
 	const sentence = 'I am a MOSTLY lowercase sentence.'
+	assert.equal(sdrow.kebabCase, sdrow.kababCase)
 	assert.equal(sdrow.kababCase(sentence), 'i-am-a-mostly-lowercase-sentence')
 	assert.equal(sdrow.kebabCase(sentence), sdrow.kababCase(sentence))
 	assert.equal(sdrow.kababCase('  hello,   world!  '), 'hello-world')
@@ -79,6 +80,23 @@ test('kababCase() and kebabCase(): return hyphen-separated lowercase words', () 
 
 test('snakeCase(): returns underscore-separated lowercase words', () => {
 	assert.equal(sdrow.snakeCase('I am a MOSTLY lowercase sentence.'), 'i_am_a_mostly_lowercase_sentence')
+})
+
+test('kababCase() and snakeCase(): normalize whitespace before removing characters', () => {
+	const cases = [
+		['A1-B, C2!', 'ab-c', 'ab_c'],
+		['  One\t \nTwo  ', 'one-two', 'one_two'],
+		['', '', ''],
+		[' \t\n ', '', ''],
+		['CAFÉ İstanbul', 'caf-istanbul', 'caf_istanbul'],
+		['Foo_Bar Baz', 'foo_bar-baz', 'foo_bar_baz'],
+		['One 123! Two', 'one--two', 'one__two'],
+		['! One 42', '-one-', '_one_'],
+	]
+	for (const [sentence, kabab, snake] of cases) {
+		assert.equal(sdrow.kababCase(sentence), kabab)
+		assert.equal(sdrow.snakeCase(sentence), snake)
+	}
 })
 
 test('camelCase(): returns a lower camel-case phrase', () => {

@@ -100,30 +100,20 @@ export const wiggleCase = (sentence: string): string => {
 	return caseCase(sentence, wiggleWord)
 }
 
+const separatedCase = (sentence: string, separator: '-' | '_'): string => {
+	const normalized = trimSpaces(lowerCase(sentence))
+	// Keep one separator per space, even when filtering removes an entire word.
+	return removeNonAlpha(normalized).replace(/\s/g, separator)
+}
+
 export const kababCase = (sentence: string): string => {
-	let result: string = sentence
-	result = lowerCase(result)
-	result = trimSpaces(result)
-	result = removeNonAlpha(result)
-	result = result.replace(/\s/g, '-')
-	// replace all spaces with hyphens.
-	// `/\s` selects one whitespace character unit.
-	// `/g` stands for a global search.
-	return result
+	return separatedCase(sentence, '-')
 }
 
 export const kebabCase = kababCase
 
 export const snakeCase = (sentence: string): string => {
-	let result: string = sentence
-	result = lowerCase(result)
-	result = trimSpaces(result)
-	result = removeNonAlpha(result)
-	result = result.replace(/\s/g, '_')
-	// replace all spaces with underscores.
-	// `/\s` selects one whitespace character unit.
-	// `/g` stands for a global search.
-	return result
+	return separatedCase(sentence, '_')
 }
 
 export const camelCase = (sentence: string): string => {
